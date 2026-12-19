@@ -1335,3 +1335,77 @@ bot('sendmessage',[
 💰To'lov: <b>$m_amount ₽</b>
 📥Qabul qilish: <b>$text</b> $valyuta
 
+⚪Toʻlov qilish uchun <b>«To'lov qilish»</b> Tugmasini bosing va toʻlov menyusini oching va toʻlov qiling!",
+'parse_mode'=>html,
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"↗️ To'lov qilish","url"=>"https://payeer.com/merchant/?m_shop=".$m_shop."&m_orderid=".$m_orderid."&m_amount=".$m_amount."&m_curr=".$m_curr."&m_desc=".$m_desc."&m_sign=".$sign."&lang=en"]],
+[['text'=>"⬇️ To'lov qilish",'web_app'=>['url'=>"https://payeer.com/merchant/?m_shop=".$m_shop."&m_orderid=".$m_orderid."&m_amount=".$m_amount."&m_curr=".$m_curr."&m_desc=".$m_desc."&m_sign=".$sign."&lang=en"]]],
+]])
+]);
+unlink("step/$cid.step");
+exit;
+}else{
+bot('sendmessage',[
+'chat_id'=>$cid,
+'text'=>"Minimal 1000 so‘m
+Maksimal 10000000 so‘m",
+'parse_mode'=>html,
+]);
+exit;
+}  
+}else{
+bot('sendmessage',[
+'chat_id'=>$cid,
+'text'=>"• Faqat raqamlardan foydalaning!",
+'parse_mode'=>html,
+]);
+exit;
+}
+}
+
+
+
+if($text == "$support"){
+if(joinchat($cid)==true){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$sendSuppMsg",
+'parse_mode'=>'html',
+'reply_markup'=>$back,
+]);
+file_put_contents("step/$cid.step",'yordam');
+}}
+
+if($step == "yordam"){
+if($tx=="$orqa"){
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<a href='https://t.me/$username'>$cid</a> <b>dan yangi xabar:</b> $text",
+'disable_web_page_preview'=>true,
+'parse_mode'=>'html',
+]);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$SuppSend",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+unlink("step/$cid.step");
+}}
+
+if($text=="/panel" and $cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Boshqaruv panelidasiz.</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/alijonov.txt");
+unlink("step/$cid.step");
+unlink("step/tugma.txt");
+unlink("step/matn.txt");
+}
+
