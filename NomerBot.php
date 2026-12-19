@@ -666,3 +666,76 @@ unlink("step/$cid.id");
 unlink("step/$cid.cid");
 }}}}}
 
+if($data == "check"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+if(joinchat($cid2)==true){
+$refid = file_get_contents("step/$cid2.id");
+$cid3 = file_get_contents("step/$cid2.cid");
+if($refid !=$cid3){
+if($cid2 != $adminId){
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+}}else{
+$pulim = file_get_contents("pul/$cid3.txt");
+$a = $pulim + $taklif;
+$odam = file_get_contents("odam/$cid3.txt");
+$b = $odam + 1;
+file_put_contents("pul/$cid3.txt","$a");
+file_put_contents("odam/$cid3.txt","$b");
+if($ccid != $adminId){
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+}
+bot('SendMessage',[
+'chat_id'=>$cid3,
+'text'=>"$checkRef",
+'parse_mode'=>'html',
+]);
+unlink("step/$cid2.id");
+unlink("step/$cid2.cid");
+}}}
+
+if($text == "$orqa"){
+if($cid != $adminId){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$backHome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"$backHome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+unlink("step/$cid.step");
+}}
+
