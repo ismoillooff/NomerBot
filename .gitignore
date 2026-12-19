@@ -1,0 +1,23 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+
+# Local runtime state
+*.log
+*.dat
+*.txt
+*.pul
+*.step
+/admin/
+/ban/
+/getsim/
+/matn/
+/number/
+/odam/
+/pul/
+/raqam/
+/step/
+/tugma/
+/vendor/
+.DS_Store
