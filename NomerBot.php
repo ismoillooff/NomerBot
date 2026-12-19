@@ -2082,3 +2082,74 @@ unlink("step/$cid.step");
 unlink("step/pulbot.txt");
 }}}
 
+if($data == "send"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"*Xabaringizni kiriting:*",
+'parse_mode'=>"markdown",
+'reply_markup'=>$boshqarish
+]);
+file_put_contents("step/$cid2.step","users");
+}
+if($step=="users"){
+if($cid == $adminId){
+$lich = file_get_contents("azo.dat");
+$lichka = explode("\n",$lich);
+foreach($lichka as $lichkalar){
+$okuser=bot("sendmessage",[
+'chat_id'=>$lichkalar,
+'text'=>$text,
+'parse_mode'=>'html',
+'disable_web_page_preview'=>true,
+]);
+}}}
+if($okuser){
+bot("sendmessage",[
+'chat_id'=>$adminId,
+'text'=>"<b>Hammaga yuborildi ✅</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel
+]);
+unlink("step/$cid.step");
+}
+
+if($data == "forsend"){
+$lich=substr_count($user_id,"\n");
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('sendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>$lich ta foydalanuvchiga yuboriladigan forward xabarni yuboring:</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqarish"]],
+]])
+]);
+file_put_contents("step/$cid2.step","forward");
+}
+if($step=="forward"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if(in_array($cid,$adminId)){
+$lich=substr_count($user_id,"\n");
+bot('sendmessage',[
+'chat_id'=>$cid,
+'text'=>"<b>$lich ta foydalanuvchiga xabar yuborish boshlandi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$panel,
+]);
+$lichka = explode("\n",$user_id);
+foreach($lichka as $lichkalar){
+$fors=bot("forwardMessage",[
+'from_chat_id'=>$cid,
+'chat_id'=>$lichkalar,
+'message_id'=>$mid,
