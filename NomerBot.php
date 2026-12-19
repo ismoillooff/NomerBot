@@ -2278,3 +2278,77 @@ Tarmoqlarni tanlang:
 }
 }
 
+if($callbackdata=="chin"){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$j4=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=google"),1);
+$j5=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=instagram"),1);
+$j6=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=tiktok"),1);
+$j7=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=facebook"),1);
+$j8=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=telegram"),1);
+$fc_c=$j7['facebook']['china']['virtual4']['count'];
+$go_c=$j4['google']['china']['virtual4']['count'];
+$in_c=$j5['instagram']['china']['virtual4']['count'];
+$tt_c=$j6['tiktok']['china']['virtual4']['count'];
+$tg_c=$j8['telegram']['china']['virtual4']['count'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+Tarmoqlarni tanlang:
+🛎Telegram- $tg_c -ta
+🛎Instagram - $in_c -ta
+🛎Google -$go_c -ta
+🛎Facebook - $fc_c-ta
+🛎TikTok - $tt_c-ta
+",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📲 Telegram 30-₽",'callback_data'=>"chin_tg"]],
+[['text'=>" 📭 Google 25-₽",'callback_data'=>"chin_gogle"],['text'=>"❤️ Instagram 30-₽",'callback_data'=>"chin_insta"]],
+[['text'=>"💙 Facebook 25-₽",'callback_data'=>"chin_face"],['text'=>"🧡 TikTok 25-₽",'callback_data'=>"chin_tiktok"]],
+]
+]),
+]);
+}
+}
+
+if($callbackdata=="rus"){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$j=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=qiwiwallet"),1);
+$j2=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=telegram"),1);
+$j3=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=pubg"),1);
+$j4=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=google"),1);
+$j5=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=instagram"),1);
+$j6=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=tiktok"),1);
+$j7=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=facebook"),1);
+$qi_c=$j['qiwiwallet']['poland']['virtual26']['count'];
+$tg_c=$j2['telegram']['poland']['virtual26']['count'];
+$pb_c=$j3['pubg']['poland']['virtual26']['count'];
+$go_c=$j4['google']['poland']['virtual26']['count'];
+$in_c=$j5['instagram']['poland']['virtual26']['count'];
+$tt_c=$j6['tiktok']['poland']['virtual26']['count'];
+$ff_c=$j7['facebook']['poland']['virtual26']['count'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+Tarmoqlarni tanlang:
+🛎Telegram - $tg_c -ta
+🛎Instagram - $in_c -ta
+🛎QIWl - $qi_c -ta
+🛎Google -$go_c -ta
+🛎Pubg - $pb_c-ta
+🛎TikTok - $tt_c-ta
+🛎Facebook- $ff_c-ta
+",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>" 📲 Telegram 20-₽",'callback_data'=>"po_tg"],['text'=>"🥝 Qiwi 20-₽",'callback_data'=>"po_qiwi"]],
+[['text'=>" 📭  Google 15-₽",'callback_data'=>"po_gogle"],['text'=>"❤️ Instagram 20-₽",'callback_data'=>"po_insta"]],
+[['text'=>"🧡 Facebook 20-₽",'callback_data'=>"po_face"]],
+]
+]),
+]);
+}
+}
+
