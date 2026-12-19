@@ -1746,3 +1746,70 @@ Namuna:</b> @ismoillooff",
 ]);
 }}}}}
 
+if($data == "ochirish"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Kanallar o'chirildi</b>",
+'parse_mode'=>'html',
+]);
+unlink("admin/kanal.txt");
+}
+
+if($data == "royxat"){
+$soni = substr_count($kanal,"@");
+if($kanal == null){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2 + 1,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"📂 <b>Kanallar ro'yxati bo'sh!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"majburiy"]],
+]])
+]);
+}else{
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2 + 1,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>📢 Kanallar ro'yxati:</b>
+
+$kanal
+
+<b>Ulangan kanallar soni:</b> $soni ta",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"majburiy"]],
+]])
+]);
+}}
+
