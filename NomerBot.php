@@ -1614,3 +1614,70 @@ bot('editMessageText',[
 'inline_keyboard'=>[
 [['text'=>"◀️ Orqaga",'callback_data'=>"foydalanuvchi"]]
 ]])
+]);
+}else{
+file_put_contents("ban/$saved.txt",'ban');
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Foydalanuvchi ($saved) banlandi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"foydalanuvchi"]]
+]])
+]);
+}}else{
+bot('answerCallbackQuery',[
+'callback_query_id'=>$qid,
+'text'=>"Asosiy adminlarni blocklash mumkin emas!",
+'show_alert'=>true,
+]);
+}}
+
+if($text == "📢 Kanallar"){
+if($cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐 Majburiy obunalar",'callback_data'=>"majburiy"]],
+[['text'=>"*⃣ Qo'shimcha kanallar",'callback_data'=>"qoshimcha"]],
+[['text'=>"Yopish",'callback_data'=>"yopish"]]
+]])
+]);
+}}
+
+if($data == "kanallar"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐 Majburiy obunalar",'callback_data'=>"majburiy"]],
+[['text'=>"*⃣ Qo'shimcha kanallar",'callback_data'=>"qoshimcha"]],
+[['text'=>"Yopish",'callback_data'=>"yopish"]]
+]])
+]);
+}
+
+if($data == "majburiy"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2 + 1,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
