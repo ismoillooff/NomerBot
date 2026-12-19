@@ -1281,3 +1281,57 @@ bot('SendMessage',[
 'chat_id'=>$cid2,
 'text'=>"<b>🟣HUMO To'lov turini tanladingiz.
 
+💳Hamyon: <code>$humoWallet</code>
+📋Comment: <code>$cid2</code>
+
+⬇️Minimal: 1000 So'm
+⬆️Maksimal: 10000000 So'm
+
+📂Adminga Id Raqamingiz Bilan Chekni Yuboring📬</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅To'lov Qildim",'url'=>"tg://user?id=$adminId"]],
+[['text'=>"$orqa",'callback_data'=>"kiritish"]],
+]])
+]);
+}
+
+//payeer
+if($data == "payeer"){
+bot('deletemessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('sendmessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>💵 To'lov miqdorini kiriting: 
+( 1₽ = 140 so'm )
+
+❗️ Miqdor SO'M ko'rinishda yuboring.</b>",
+'parse_mode'=>html,
+'reply_markup'=>$back,
+]);
+file_put_contents("step/$cid2.step","payeer");
+exit;
+}
+
+if($step=="payeer" and is_numeric($text)==1){
+if(preg_match('%^[0-9]%',trim($text))){
+if($text>=1000 and $text<=10000000){
+$m_shop = getenv("PAYEER_SHOP_ID") ?: "";
+$m_orderid = md5(time());
+$m_amount = number_format($text/140, 2, '.', '');
+$m_curr = 'RUB';
+$m_desc = base64_encode("$text So'm to'lov (ID: $cid)");
+$m_key = getenv("PAYEER_SECRET_KEY") ?: "";
+$arHash = array($m_shop,$m_orderid,$m_amount,$m_curr,$m_desc);
+$arHash[] = $m_key;
+$sign = strtoupper(hash('sha256', implode(':', $arHash)));
+bot('sendmessage',[
+'chat_id'=>$cid,
+'text'=>"✅ <u>Toʻlov qilishingiz mumkin!</u>
+
+💰To'lov: <b>$m_amount ₽</b>
+📥Qabul qilish: <b>$text</b> $valyuta
+
