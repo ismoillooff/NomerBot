@@ -739,3 +739,68 @@ bot('SendMessage',[
 unlink("step/$cid.step");
 }}
 
+
+///
+if($text == "🎯Pul ishlash"){
+if(joinchat($cid)==true){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>📂Quyidagilardan birini tanlang.</b>",
+'parse_mode'=>'html',
+'disable_web_page_preview'=>true,
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔗Referal",'callback_data'=>"referal"]],
+]])
+]);
+}}
+
+if($data == "referal"){
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"◽<code>https://t.me/$bot?start=$cid2</code>◽",
+'parse_mode'=>'html',
+]);
+}
+
+if($text == "🗄 Kabinet"){
+if(joinchat($cid)==true){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$kabinet",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📥Pul Kiritish",'callback_data'=>"kiritish"]]
+]])
+]);
+}}
+
+
+
+if($text == "⏬ No'mer olish"){
+if(joinchat($cid)==true){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>❗️Bo'limdan foydalanish uchun ushbu shartlarga roziligingizni bildiring!
+
+• Olingan nomer noto'g'ri yo'lda foydalanilsa bot adminlari bunga javobgar emas.
+• Telegram uchun nomer olmoqchi bo'lsangiz rasmiy telegramdan foydalaning va eng yangi versiya ekanligiga ishonch hosil qiling aks holda sms kod kelmasligi mumkin.
+• Sizga virtual nomer berilganda uni bemalol almashtirishingiz yoki bekor qilishingiz mumkin bo'ladi va buning uchun pul olinmaydi.
+• Agar sizga sms kod kelsa virtual nomerni boshqa almashtirolmaysiz va nomer uchun pul yechiladi
+• Agarda kelgan kod notog'ri bo'lsa siz berilgan 3 daqiqa ichida yangi sms kod so'rashingiz mumkin va buning uchun ortiqcha pul olinmaydi.
+• Agar sizga sms kelsa lekin nomerga kira olmasangiz hamda berilgan 3 daqiqani ham o'tkazib yuborsangiz nomer baribir sizga sotilgan hisoblanadi va buning uchun da'volar qabul qilinmaydi.
+• Bot orqali olgan nomeringizni o'chirsangiz yoki u block bo'lsa nomer tiklab berilmaydi.
+• Telegram uchun nomer olganingizda sms kod telegram orqali yuborildi deyilgan xabar chiqsa yoki  raqamga chaqiruv amalga oshirilsa nomerni darhol bekor qiling! (Aks holda hisobingizdan pul yechilishi mumkin)
+
+☝️ Yuqoridagi holatlar uchun da'volar qabul qilinmaydi chunki bunga rozilik bildirgan bo'lasiz!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅Roziman",'callback_data'=>"nolish"]],
+[['text'=>"⛔Bekor Qilish",'callback_data'=>"bekor"]],
+]])
+]);
+}}
+
+
