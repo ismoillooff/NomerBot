@@ -2013,3 +2013,72 @@ bot('SendMessage',[
 unlink("step/$cid.step");
 }}}}
 
+if($text == "📨 Xabarnoma" and $cid==$adminId){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Yuboriladigan xabar turini tanlang;</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"Oddiy xabar",'callback_data'=>"send"],['text'=>"Forward xabar",'callback_data'=>"forsend"]],
+[['text'=>"Foydalanuvchiga xabar",'callback_data'=>"user"]],
+]])
+]);
+}
+
+if($data == "user"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Foydalanuvchi iD raqamini kiriting:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step",'user');
+}
+
+if($step == "user"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(is_numeric($text)=="true"){
+file_put_contents("step/pulbot.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Xabaringizni kiriting:</b>",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.step",'xabar');
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Faqat raqamlardan foydalaning!</b>",
+'parse_mode'=>'html',
+]);
+}}}}
+
+if($step == "xabar"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$saved,
+'text'=>"$text",
+'parse_mode'=>'html',
+'disable_web_page_preview'=>true,
+]);
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Xabaringiz yuborildi ✅</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+unlink("step/pulbot.txt");
+}}}
+
