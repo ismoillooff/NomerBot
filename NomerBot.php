@@ -3432,3 +3432,73 @@ getsim('editMessageText',[
 'reply_markup'=>json_encode([
 'inline_keyboard'=>[
 [['text'=>"✅ Kodni qayta olish",'callback_data'=>"on2=code=$c"]],
+]
+]),
+]);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Kod kelmadi kuting $c ".$cod."",
+"show_alert"=>true,
+]);
+}
+}
+
+if((stripos($callbackdata,"on2=")!==false and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false))){
+$c=explode("=",$callbackdata)[2];
+$can=json_decode(file_get_contents("{$smsEndpoint}?act=code&id=$c"),1);
+$cod=$can['sms'][1]['text'];
+if($cod!=null){
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+🖥 Kod: ".$cod."",
+]);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Kod kelmadi kuting $c ".$cod."",
+"show_alert"=>true,
+]);
+}
+}
+
+
+if($data == "asosiy"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Quyidagilardan birini tanlamg:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📑 Hozirgi holat",'callback_data'=>"holat"]],
+[['text'=>"🔗 Taklif narxi",'callback_data'=>"taklif"],['text'=>"💶 Valyuta",'callback_data'=>"valyuta"]],
+[['text'=>"💵 Minimal pul yechish narxi",'callback_data'=>"narx"]],
+[['text'=>"📎 Admin useri",'callback_data'=>"admin"],['text'=>"Yopish",'callback_data'=>"yopish"]]
+]])
+]);
+}
+
+if($data == "holat"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Hozirgi holat:
+
+1. Valyuta:</b> $valyuta
+<b>2. Taklif narxi:</b> $taklif $valyuta
+<b>3. Pul yechish narxi:</b> $narx $valyuta
+<b>4. Admin useri:</b> $user",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"asosiy"]]
+]])
+]);
+}
+
