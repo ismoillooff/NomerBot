@@ -3365,3 +3365,70 @@ getsim("answerCallbackQuery",[
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+if((stripos($callbackdata,"ban=")!==false)){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$act=explode("=",$callbackdata)[3];
+$c=explode("=",$callbackdata)[2];
+$can=json_decode(file_get_contents("{$smsEndpoint}?act=ban&id=$c"),1);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid+=$act;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+🖥 Holat: ".$can['status']."
+📛 Ban qilindi
+💳 Hisobingizga qaytarildi: $act  Rubl",
+'reply_markup'=>$servis,
+]);
+}
+}
+
+if((stripos($callbackdata,"off=")!==false)){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$act=explode("=",$callbackdata)[3];
+$c=explode("=",$callbackdata)[2];
+$can=json_decode(file_get_contents("{$smsEndpoint}?act=cancel&id=$c"),1);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid+=$act;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+🖥 Holat: ".$can['status']."
+🚫 Bekor qilindi
+💳 Hisobingizga qaytarildi: $act  Rubl",
+'reply_markup'=>$servis,
+]);
+}
+}
+
+if((stripos($callbackdata,"on=")!==false and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false))){
+$c=explode("=",$callbackdata)[2];
+$can=json_decode(file_get_contents("{$smsEndpoint}?act=code&id=$c"),1);
+$cod=$can['sms'][0]['text'];
+if($cod!=null){
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+🖥 Kod: ".$cod."",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni qayta olish",'callback_data'=>"on2=code=$c"]],
