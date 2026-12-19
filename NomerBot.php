@@ -4106,3 +4106,70 @@ bot('SendMessage',[
 'parse_mode'=>'html',
 'reply_markup'=>$panel,
 ]);
+unlink("step/$cid.step");
+}}}}
+//narxi b
+if($data == "bnarxs"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>narxini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","bnarxs");
+}
+
+if($step == "bnarxs"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/bnarx.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+//texti b
+if($data == "btexts"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>So'z yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","btexts");
+}
+
+if($step == "btexts"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/btext.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
+
+//
+ 
+?>
