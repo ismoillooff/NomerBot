@@ -880,3 +880,62 @@ bot('EditMessageText',[
 ]);
 }
 
+
+
+
+if($data == "bekor"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>💼Asosiy menyu Qaytdingiz
+
+👤 ID raqam: <code>$cid2</code></b>",
+'parse_mode'=>'html',
+]);
+}
+
+//oyin 
+if($text=="🎁O'yinlar"){
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"💈 Baraban o'yini",'callback_data'=>"baraban"],['text'=>"🧰 Sandiq o'yini",'callback_data'=>"sandiq"]],
+]])
+]);
+}
+
+
+if($data == "game"){
+bot('editMessageText',[
+        'chat_id'=>$cid2,
+        'message_id'=>$mid2,
+        'text'=>"<b>🧭 Yuklanmoqda...</b>",
+       'parse_mode'=>'html',
+]);
+       bot('editMessageText',[
+      'chat_id'=>$cid2,
+     'message_id'=>$mid2 + 1,
+'text'=>"<b>🧭 Yuklanmoqda...</b>",
+       'parse_mode'=>'html',
+]);
+     bot('editMessageText',[
+        'chat_id'=>$cid2,
+       'message_id'=>$mid2,
+       'text'=>"<b>🎮 O'yin xonasi bo'limiga xush kelibsiz.</b>",
+    'parse_mode'=>'html',
+    'message_id'=>$mid2,
+    'reply_markup'=>json_encode([
+	'inline_keyboard'=>[
+[['text'=>"💈 Baraban o'yini",'callback_data'=>"baraban"],['text'=>"🧰 Sandiq o'yini",'callback_data'=>"sandiq"]],
+]
+])
+]);
+}
+
+
