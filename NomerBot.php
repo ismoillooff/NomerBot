@@ -3912,3 +3912,64 @@ bot('SendMessage',[
 file_put_contents("step/$cid2.step","s4s");
 }
 
+if($step == "s4s"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/sandiq4.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+//
+
+
+
+
+//baraban
+if($data == "bprizs"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>
+
+Hozirgi: 
+1. $b1 
+=====
+2. $b2
+=====
+3. $b3
+=====
+4. $b4
+=====
+5. $b5",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐1",'callback_data'=>"b1s"],['text'=>"🔐2",'callback_data'=>"b2s"]],
+[['text'=>"🔐3",'callback_data'=>"b3s"],['text'=>"🔐4",'callback_data'=>"b4s"]],
+[['text'=>"🔐5",'callback_data'=>"b5s"]],
+]])
+]);
+}
+//1
+if($data == "b1s"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>So'z yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","b1s");
+}
+
