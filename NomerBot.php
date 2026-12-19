@@ -804,3 +804,79 @@ bot('SendMessage',[
 }}
 
 
+if($data=="nolish"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+  bot("answerCallbackQuery",[
+"callback_query_id"=>$qid,
+"text"=>"💸Nomer Olish Bo'limiga Hush Kelibsiz❗",
+"show_alert"=>false,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>🌍👇 Telegram uchun olmoqchi boʻlgan Raqam Mamlakatini Tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🇮🇩 indoneziya - 1500 So'm",'callback_data'=>"v1"]],
+[['text'=>"🇷🇺 Rossiya - 15000 So'm",'callback_data'=>"v2"]],
+[['text'=>"🇺🇿 O'zbekiston - 4000 So'm",'callback_data'=>"v3"]],
+[['text'=>"🇵🇰 Pakistan - 4000 So'm",'callback_data'=>"v4"]],
+[['text'=>"🇰🇿 Qozog'iston - 7000 So'm",'callback_data'=>"v5"]],
+[['text'=>"🇰🇬 Qirg'iziston - 6000 So'm",'callback_data'=>"v6"]],
+[['text'=>"1/3",'callback_data'=>"sinov"],['text'=>"⏩",'callback_data'=>"keyin"]],
+[['text'=>"⛔Bekor Qilish",'callback_data'=>"bekor"]],
+]])
+]);
+}
+
+if($data=="orqan"){
+  bot("answerCallbackQuery",[
+"callback_query_id"=>$qid,
+"text"=>"⏪Orqadagi Bo'limga O'tingiz.",
+"show_alert"=>false,
+]);
+bot('EditMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>🌍👇 Telegram uchun olmoqchi boʻlgan Raqam Mamlakatini Tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🇮🇩 Indoneziya - 1500 So'm",'callback_data'=>"v1"]],
+[['text'=>"🇷🇺 Rossiya - 15000 So'm",'callback_data'=>"v2"]],
+[['text'=>"🇺🇿 O'zbekiston - 4000 So'm",'callback_data'=>"v3"]],
+[['text'=>"🇵🇰 Pakistan - 4000 So'm",'callback_data'=>"v4"]],
+[['text'=>"🇰🇿 Qozog'iston - 7000 So'm",'callback_data'=>"v5"]],
+[['text'=>"🇰🇬 Qirg'iziston - 6000 So'm",'callback_data'=>"v6"]],
+[['text'=>"1/3",'callback_data'=>"nothing"],['text'=>"⏩",'callback_data'=>"keyin"]],
+[['text'=>"⛔Bekor Qilish",'callback_data'=>"bekor"]],
+]])
+]);
+}
+
+if($data=="keyin"){
+  bot("answerCallbackQuery",[
+"callback_query_id"=>$qid,
+"text"=>"◾Tez Orada.",
+"show_alert"=>true,
+]);
+bot('EditMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid,
+'text'=>"<b>🌍👇 Telegram uchun olmoqchi boʻlgan Raqam Mamlakatini Tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🇰🇬 Qirg'iziston - 6000 So'm",'callback_data'=>"v6"]],
+[['text'=>"🇷🇺 Rossiya - 15000 So'm",'callback_data'=>"v2"]],
+[['text'=>"🇺🇿 O'zbekiston - 5000 So'm",'callback_data'=>"v3"]],
+[['text'=>"🇵🇰 Pakistan - 4000 So'm",'callback_data'=>"v4"]],
+[['text'=>"⏪",'callback_data'=>"orqan"],['text'=>"2/3",'callback_data'=>"nothing"],['text'=>"⏩",'callback_data'=>"bekor"]],
+[['text'=>"⛔Bekor Qilish",'callback_data'=>"bekor"]],
+]])
+]);
+}
+
