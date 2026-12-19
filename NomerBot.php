@@ -2220,3 +2220,61 @@ $ff_c=$j7['facebook']['russia']['beeline']['count'];
 getsim('editMessageText',[
 'chat_id'=>$chat_id,
 'message_id'=>$message_id,
+'text'=>"
+Tarmoqlarni tanlang:
+🛎Telegram - $tg_c -ta
+🛎Instagram - $in_c -ta
+🛎QIWl - $qi_c -ta
+🛎Google -$go_c -ta
+🛎Pubg - $pb_c-ta
+🛎TikTok - $tt_c-ta
+🛎Facebook- $ff_c-ta
+",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>" 📲 Telegram 25-₽",'callback_data'=>"ru_tg"],['text'=>"🥝 Qiwi 15-₽",'callback_data'=>"ru_qiwi"]],
+[['text'=>" 📭  Google 10-₽",'callback_data'=>"ru_gogle"],['text'=>"❤️ Instagram 15-₽",'callback_data'=>"ru_insta"]],
+[['text'=>" 🎮 Pubg 15-₽",'callback_data'=>"ru_pubg"],['text'=>"🧡 TikTok 10-₽",'callback_data'=>"ru_tiktok"]],
+[['text'=>"🧡 Facebook 20-₽",'callback_data'=>"ru_face"]],
+]
+]),
+]);
+}
+}
+if($callbackdata=="uzb"){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$j=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=qiwiwallet"),1);
+$j2=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=imo"),1);
+$j4=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=google"),1);
+$j5=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=instagram"),1);
+$j6=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=tiktok"),1);
+$j7=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=facebook"),1);
+$qi_c=$j['qiwiwallet']['uzbekistan']['virtual21']['count'];
+$fc_c=$j7['facebook']['uzbekistan']['virtual23']['count'];
+$im_c=$j2['imo']['uzbekistan']['virtual21']['count'];
+$go_c=$j4['google']['uzbekistan']['virtual18']['count'];
+$in_c=$j5['instagram']['uzbekistan']['virtual23']['count'];
+$tt_c=$j6['tiktok']['uzbekistan']['virtual18']['count'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+Tarmoqlarni tanlang:
+🛎Imo- $im_c -ta
+🛎Instagram - $in_c -ta
+🛎QIWl - $qi_c -ta
+🛎Google -$go_c -ta
+🛎Facebook - $fc_c-ta
+🛎TikTok - $tt_c-ta
+",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>" 📲 imo 25-₽",'callback_data'=>"uz_imo"],['text'=>"🥝 Qiwi 35-₽",'callback_data'=>"uz_qiwi"]],
+[['text'=>" 📭  Google 45-₽",'callback_data'=>"uz_gogle"],['text'=>"❤️ Instagram 35-₽",'callback_data'=>"uz_insta"]],
+[['text'=>"💙 Facebook 55-₽",'callback_data'=>"uz_face"],['text'=>"🧡 TikTok 25-₽",'callback_data'=>"uz_tiktok"]],
+]
+]),
+]);
+}
+}
+
