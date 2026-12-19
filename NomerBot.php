@@ -466,3 +466,74 @@ $back = json_encode([
 [['text'=>"$orqa"]],
 ]]);
 
+$boshqarish = json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"🗄 Boshqarish"]],
+]]);
+
+if($text){
+if($ban == "ban"){
+if($cid == $adminId){
+}else{
+}}else{}}
+
+if($text){
+$ban = file_get_contents("ban/$cid2.txt");
+if($ban == "ban"){
+if($cid2 == $adminId){
+}else{
+}}else{}}
+
+if($step=="request_contact"){
+$phone = str_replace("+","","$phone");
+if((strlen($phone)==12) and (mb_stripos($phone,"998")!==false)){
+if($contact_id == $cid){
+file_put_contents("number/$cid.txt","$phone");
+bot("sendMessage",[
+"chat_id"=>$cid,
+"text"=>"$conPhone",
+"parse_mode"=>"html",
+	'reply_markup'=>json_encode([
+	'inline_keyboard'=>[
+[['text'=>"$contiune",'callback_data'=>"davom"]]
+]])
+]);
+unlink("step/$cid.step");
+}else{
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"$textPhone",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"$getPhone","request_contact"=>true]],
+]]),
+]);
+}}else{
+bot('sendMessage',[
+'chat_id'=>$cid,
+'text'=>"$noPhone",
+'parse_mode'=>'html',
+'reply_to_message_id'=>$mid,
+'reply_markup'=>json_encode([
+'remove_keyboard'=>true,
+]),
+]);
+file_put_contents("ban/$cid.txt",'ban');
+unlink("step/$cid.step");
+}}
+
+if($data == "davom"){
+$welcome = str_replace(["welcome","%first%","%last%","%id%","%hour%","%date%"],["🖥 <b>Asosiy menyudasiz.</b>",$callname,$surname,$cid2,$soat,$sana],file_get_contents("matn/welcome.txt"));
+if($cid2 != $adminId){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
