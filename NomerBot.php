@@ -939,3 +939,66 @@ bot('editMessageText',[
 }
 
 
+if($data == "baraban"){
+$get = file_get_contents("pul/$cid.txt");
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>$baraban</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"💈 Baraban aylantirish - $bnarx $valyuta",'callback_data'=>"baraban75"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+]
+])
+]);
+}
+    
+if($data == "baraban75"){
+$rand = array($b1,$b2,$b3,$b4,$b5);
+$ra = array_rand($rand, 1);
+$sum= file_get_contents("pul/$cid2.txt");
+if($sum>$bnarx) {
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>💈 Baraban o'yini.
+
+💸 Siz $rand[$ra]</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🎁Sovg'ani Olish",'url'=>"tg://user?id=$adminId"]],	
+[['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+]
+])
+]);
+$gett = file_get_contents("pul/$cid2.txt");
+$gett -= $bnarx;
+file_put_contents("pul/$cid2.txt", $gett);
+}else{
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>😔 Afsuski, hisobingizda mablag‘ yetarli emas.</b>",
+    'parse_mode'=>"html",
+    'disable_web_page_preview'=>true,
+    'reply_markup'=>json_encode([
+    'inline_keyboard'=>[
+[['text'=>"➕ Hisobni to'ldirish",'callback_data'=>"kiritish"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"baraban"]],
+    ]
+    ])
+]);
+}
+}
+
+
+if($data == "sandiq"){
+$get = file_get_contents("pul/$cid2.txt");
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>🧰 Sandiq o'yini.
+
