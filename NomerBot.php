@@ -3230,3 +3230,66 @@ getsim('editMessageText',[
 ]
 ]),
 ]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=20;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda 20 Rubl yoq",
+"show_alert"=>true,
+]);
+}
+}
+
+if($callbackdata=="po_gogle" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=15){
+$tg_rue=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=vietnam&product=google"),1);
+$tg_ru_phone=$tg_rue['phone'];
+$tg_ru_id=$tg_rue['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Google
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
+⚠️ Diqqat 10-daqiqa ichida kodni olmasangiz raqamni bekor qiling 
+",
+'parse_mode'=>"MarkDown",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni olish",'callback_data'=>"on=code=$tg_ru_id"]],
+[['text'=>"🚫 Bekor qilish",'callback_data'=>"off=cancel=$tg_ru_id=20"]],
+[['text'=>"📛 Ban",'callback_data'=>"ban=ban=$tg_ru_id=20"]],
+]
+]),
+]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=15;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda 15 Rubl yoq",
+"show_alert"=>true,
+]);
+}
+}
+
+if($callbackdata=="po_qiwi" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=20){
+$tg_rue=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=vietnam&product=qiwiwallet"),1);
+$tg_ru_phone=$tg_rue['phone'];
+$tg_ru_id=$tg_rue['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Qiwi
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
