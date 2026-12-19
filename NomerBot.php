@@ -3562,3 +3562,73 @@ bot('SendMessage',[
 unlink("step/$cid.step");
 }}}}
 
+if($data == "narx"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Minimal pul yechish narxini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","narx");
+}
+
+if($step == "narx"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/narx.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
+if($data == "admin"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Admin userini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","admin-user");
+}
+
+if($step == "admin-user"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/user.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
+if($text == "🎛 Tugmalar" and $cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Tugma kodini kiriting:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid.step","tugma-kodi");
+}
+
