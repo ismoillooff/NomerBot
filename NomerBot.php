@@ -537,3 +537,65 @@ bot('SendMessage',[
 'text'=>"$welcome",
 'parse_mode'=>'html',
 'reply_markup'=>$menu,
+]);
+}else{
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+}}
+
+if(isset($message)){
+$pul = file_get_contents("pul/$cid.txt");
+$mm = $pul + 0;
+file_put_contents("pul/$cid.txt","$mm");
+$solv = file_get_contents("pul/$cid.dat");
+$m = $solv + 0;
+file_put_contents("pul/$cid.dat","$m");
+$odam = file_get_contents("odam/$cid.txt");
+$kkd = $odam + 0;
+file_put_contents("odam/$cid.txt","$kkd");
+}
+
+if(isset($callback)){
+	$soat = date('H:i');
+$sana = date("d.m.Y");
+$get = file_get_contents("azo.dat");
+if(mb_stripos($get,$callfrid)==false){
+file_put_contents("azo.dat", "$get\n$callfrid");
+bot('sendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>🆕Yangi <a href='tg://user?id=$callfrid'>obunachi</a> Qo'shildi!
+
+🛜Malumotlar: 
+🔖ID raqam: <code>$callfrid</code>
+⏰Vaqti: <code>$soat | $sana</code>
+📞Tel Raqam: <code>NULL</code></b>",
+'parse_mode'=>"html"
+]);
+}}
+
+if(isset($message)){
+	$soat = date('H:i');
+$sana = date("d.m.Y");
+$get = file_get_contents("azo.dat");
+if(mb_stripos($get,$from_id)==false){
+file_put_contents("azo.dat", "$get\n$from_id");
+bot('sendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>🆕Yangi <a href='tg://user?id=$from_id'>obunachi</a> Qo'shildi!
+
+🛜Malumotlar: 
+🔖ID raqam: <code>$from_id</code>
+⏰Vaqti: <code>$soat | $sana</code>
+📞Tel Raqam: <code>NULL</code></b>",
+'parse_mode'=>"html"
+]);
+}}
+
