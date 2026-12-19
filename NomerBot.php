@@ -1555,3 +1555,62 @@ bot('SendMessage',[
 ]);
 }}}}
 
+if($data=="minus"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobiga qancha pul ayirmoqchisiz?</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"foydalanuvchi"]]
+]])
+]);
+file_put_contents("step/$cid2.step",'minus');
+}
+
+if($step == "minus"){
+if($data=="foydalanuvchi"){
+unlink("step/$ccid.step");
+}else{
+if($cid == $adminId){
+if(is_numeric($text)=="true"){
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan hisobingizdan $text $valyuta olib tashlandi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$menu,
+]);
+bot('sendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Foydalanuvchi hisobidan $text $valyuta olib tashlandi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$panel,
+]);
+$pul = file_get_contents("pul/$saved.txt");
+$miqdor = $pul - $text;
+file_put_contents("pul/$saved.txt",$miqdor);
+unlink("step/pulbot.txt");
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Faqat raqamlardan foydalaning!</b>",
+'parse_mode'=>'html',
+]);
+}}}}
+
+if($data=="ban"){
+$ban = file_get_contents("ban/$saved.txt");
+if($adminId != $saved){
+if($ban == "ban"){
+unlink("ban/$saved.txt");
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Foydalanuvchi ($saved) bandan olindi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"foydalanuvchi"]]
+]])
