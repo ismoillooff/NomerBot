@@ -2352,3 +2352,81 @@ Tarmoqlarni tanlang:
 }
 }
 
+if($callbackdata=="chin_insta" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=20){
+$tg_rue=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=china&product=instagram"),1);
+$tg_ru_phone=$tg_rue['phone'];
+$tg_ru_id=$tg_rue['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Instagram
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
+⚠️ Diqqat 10-daqiqa ichida kodni olmasangiz raqamni bekor qiling 
+",
+'parse_mode'=>"MarkDown",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni olish",'callback_data'=>"on=code=$tg_ru_id"]],
+[['text'=>"🚫 Bekor qilish",'callback_data'=>"off=cancel=$tg_ru_id=15"]],
+[['text'=>"📛 Ban",'callback_data'=>"ban=ban=$tg_ru_id=15"]],
+]
+]),
+]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=20;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda pul yo‘q 20-₽",
+"show_alert"=>true,
+]);
+}
+}
+
+if($callbackdata=="vit"){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$j=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=qiwiwallet"),1);
+$j2=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=imo"),1);
+$j4=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=google"),1);
+$j5=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=instagram"),1);
+$j6=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=tiktok"),1);
+$j7=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=facebook"),1);
+$j8=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=telegram"),1);
+$qi_c=$j['qiwiwallet']['vietnam']['virtual25']['count'];
+$fc_c=$j7['facebook']['vietnam']['virtual16']['count'];
+$im_c=$j2['imo']['vietnam']['virtual16']['count'];
+$go_c=$j4['google']['vietnam']['virtual18']['count'];
+$in_c=$j5['instagram']['vietnam']['virtual16']['count'];
+$tt_c=$j6['tiktok']['vietnam']['virtual16']['count'];
+$tg_c=$j8['telegram']['vietnam']['virtual17']['count'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+Tarmoqlarni tanlang:
+🛎Telegram- $tg_c -ta
+🛎Imo- $im_c -ta
+🛎Instagram - $in_c -ta
+🛎QIWl - $qi_c -ta
+🛎Google -$go_c -ta
+🛎Facebook - $fc_c-ta
+🛎TikTok - $tt_c-ta
+",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📲 Telegram 25-₽",'callback_data'=>"vit_tg"]],
+[['text'=>" 📲 Imo 20-₽",'callback_data'=>"vit_imo"],['text'=>"🥝 Qiwi 20-₽",'callback_data'=>"vit_qiwi"]],
+[['text'=>" 📭 Google 30-₽",'callback_data'=>"vit_gogle"],['text'=>"❤️ Instagram 25-₽",'callback_data'=>"vit_insta"]],
+[['text'=>"💙 Facebook 20-₽",'callback_data'=>"vit_face"],['text'=>"🧡 TikTok 20-₽",'callback_data'=>"vit_tiktok"]],
+]
+]),
+]);
+}
+}
+
