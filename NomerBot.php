@@ -1813,3 +1813,77 @@ $kanal
 ]);
 }}
 
+if($data == "qoshimcha"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2 + 1,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Quyidagilardan birini tanlang:
+
+Hozirgi holat:
+To'lovlar uchun kanal:</b> $vazifa",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🆕️ To'lovlar uchun",'callback_data'=>"vazifa"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"kanallar"]]
+]])
+]);
+}
+
+if($data == "vazifa"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Kanalingiz userini kiriting:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","vazifa");
+}
+
+if($step == "vazifa" and $cid == $adminId){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if(mb_stripos($text,"@")!==false){
+$get = bot('getChat',[
+'chat_id'=>$text
+]);
+$types = $get->result->type;
+$ch_name = $get->result->title;
+$ch_user = $get->result->username;
+if(getAdmin($ch_user)== true){
+file_put_contents("admin/vazifa.txt","@$ch_user");
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel
+]);
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Bot ushbu kanalda admin emas yoki noto'g'ri kanal manzili yuborildi!</b>",
+'parse_mode'=>'html',
+]);
+}}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"⚠️ <b>Kanal manzili kiritishda xatolik!</b>
+
