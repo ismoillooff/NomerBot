@@ -3632,3 +3632,79 @@ bot('SendMessage',[
 file_put_contents("step/$cid.step","tugma-kodi");
 }
 
+if($step == "tugma-kodi" and $cid == $adminId){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if(file_exists("tugma/$text.txt")){
+file_put_contents("step/tugma.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<pre>$text</pre> <b>qabul qilindi.</b>
+
+<i>Ushbu kod uchun qiymatni kiriting:</i>",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.step",'tugma-qiymat');
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Mavjud bo'lmagan kod tugma kodini kiritdingiz!</b>
+
+<i><a href='$shaxsiy'>Qo'llanmada</a> ko'rsatilgan kodlardan foydalaning:</i>",
+'parse_mode'=>'html',
+'disable_web_page_preview'=>true,
+]);
+}}}
+
+if($step=="tugma-qiymat" and $cid == $adminId){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+file_put_contents("tugma/$tugma.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>O'zgartirish yakunlandi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+unlink("step/tugma.txt");
+}}
+
+//oyin sozlama
+if($text == "🎮 O'yin Sozlamalari"){
+if($cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"💈 Baraban o'yini",'callback_data'=>"barabans"],['text'=>"🧰 Sandiq o'yini",'callback_data'=>"sandiqs"]],
+]])
+]);
+}}
+
+if($data == "sasosiy"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"💈 Baraban o'yini",'callback_data'=>"barabans"],['text'=>"🧰 Sandiq o'yini",'callback_data'=>"sandiqs"]],
+]])
+]);
+}
+//baraban
+if($data == "barabans"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>
+
