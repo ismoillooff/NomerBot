@@ -2430,3 +2430,54 @@ Tarmoqlarni tanlang:
 }
 }
 
+if($callbackdata=="chin_tg" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=30){
+$tg_rue=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=china&product=telegram"),1);
+$tg_ru_phone=$tg_rue['phone'];
+$tg_ru_id=$tg_rue['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Telegram
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
+⚠️ Diqqat 10-daqiqa ichida kodni olmasangiz raqamni bekor qiling 
+",
+'parse_mode'=>"MarkDown",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni olish",'callback_data'=>"on=code=$tg_ru_id"]],
+[['text'=>"🚫 Bekor qilish",'callback_data'=>"off=cancel=$tg_ru_id=19"]],
+[['text'=>"📛 Ban",'callback_data'=>"ban=ban=$tg_ru_id=19"]],
+]
+]),
+]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=30;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda 30 Rubl yoq",
+"show_alert"=>true,
+]);
+}
+}
+
+if($callbackdata=="vit_insta" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=25){
+$tg_rue=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=vietnam&product=instagram"),1);
+$tg_ru_phone=$tg_rue['phone'];
+$tg_ru_id=$tg_rue['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Instagram
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
