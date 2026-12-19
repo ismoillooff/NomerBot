@@ -1071,3 +1071,75 @@ bot('editMessageText',[
 
 
 
+if($data == "1000som"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+    'parse_mode'=>'html',
+    'reply_markup'=>json_encode([
+    'inline_keyboard'=>[
+    [['text'=>"$sandiq1 $valyuta",'callback_data'=>"500som"],['text'=>"$sandiq2 $valyuta",'callback_data'=>"1000som"]],
+    [['text'=>"$sandiq3 $valyuta",'callback_data'=>"10000som"],['text'=>"$sandiq4 $valyuta",'callback_data'=>"20000som"]],
+    [['text'=>"🧰 $sandiq2 $valyuta lik sandiq ochilsinmi",'callback_data'=>"ochsan1"]],
+    [['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+    ]
+    ])
+    ]);
+    }
+
+    
+if($data == "ochsan1"){
+$rand = array($s21,$s22,$s23,$s24,$s25);
+$ra = array_rand($rand, 1);
+$sum= file_get_contents("pul/$cid2.txt");
+if($sum>$sandiq2) {
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>💸 Siz $rand[$ra]</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+	[['text'=>"🎁Sovg'ani Olish",'url'=>"tg://user?id=$adminId"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+]
+])
+]);
+$gett = file_get_contents("pul/$cid2.txt");
+$gett -= $sandiq2;
+file_put_contents("pul/$cid2.txt", $gett);
+}else{
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>😔 Afsuski, hisobingizda mablag‘ yetarli emas.</b>",
+    'parse_mode'=>"html",
+    'disable_web_page_preview'=>true,
+    'reply_markup'=>json_encode([
+    'inline_keyboard'=>[
+[['text'=>"➕ Hisobni to'ldirish",'callback_data'=>"kiritish"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"1000som"]],
+    ]
+    ])
+]);
+}
+}
+
+if($data == "10000som"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>📋 Quyidagilardan birini tanlang:</b>",
+    'parse_mode'=>'html',
+    'reply_markup'=>json_encode([
+    'inline_keyboard'=>[
+    [['text'=>"$sandiq1 $valyuta",'callback_data'=>"500som"],['text'=>"$sandiq2 $valyuta",'callback_data'=>"1000som"]],
+    [['text'=>"$sandiq3 $valyuta",'callback_data'=>"10000som"],['text'=>"$sandiq4 $valyuta",'callback_data'=>"20000som"]],
+    [['text'=>"🧰 $sandiq3 $valyuta lik sandiq ochilsinmi",'callback_data'=>"ochsan2"]],
+    [['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+    ]
+    ])
+    ]);
+    }
+
