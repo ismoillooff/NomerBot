@@ -1681,3 +1681,68 @@ bot('editMessageText',[
 'text'=>"<b>Kuting...</b>",
 'parse_mode'=>'html',
 ]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Majburiy obunalarni sozlash bo'limidasiz:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"➕ Qo'shish",'callback_data'=>"qoshish"]],
+[['text'=>"📑 Ro'yxat",'callback_data'=>"royxat"],['text'=>"🗑 O'chirish",'callback_data'=>"ochirish"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"kanallar"]]
+]])
+]);
+}
+
+if($data == "qoshish"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Kanalingiz userini kiriting:
+
+Namuna:</b> @ismoillooff",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","qo'shish");
+}
+
+if($step == "qo'shish"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+if(mb_stripos($text, "@")!==false){
+if($kanal == null){
+file_put_contents("admin/kanal.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>$text - kanal qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel
+]);
+unlink("step/$cid.step");
+}else{
+file_put_contents("admin/kanal.txt","$kanal\n$text");
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>$text - kanal qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel
+]);
+unlink("step/$cid.step");
+}}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Kanalingiz useri yuboring:
+
+Namuna:</b> @ismoillooff",
+'parse_mode'=>'html',
+]);
+}}}}}
+
