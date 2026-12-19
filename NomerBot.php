@@ -3095,3 +3095,76 @@ getsim("answerCallbackQuery",[
 }
 }
 
+if($callbackdata=="ru_tiktok" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=10){
+$tg_rui=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=russia&product=tiktok"),1);
+$tg_ru_phone=$tg_rui['phone'];
+$tg_ru_id=$tg_rui['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"📞 Raqam olindi
+📱Tarmoq: TikTok
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
+⚠️ Diqqat 10-daqiqa ichida kodni olmasangiz raqamni bekor qiling 
+",
+'parse_mode'=>"MarkDown",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni olish",'callback_data'=>"on=code=$tg_ru_id"]],
+[['text'=>"🚫 Bekor qilish",'callback_data'=>"off=cancel=$tg_ru_id=4"]],
+[['text'=>"📛 Ban",'callback_data'=>"ban=ban=$tg_ru_id=4"]],
+]
+]),
+]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=10;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda 10 Rubl yoq",
+"show_alert"=>true,
+]);
+}
+}
+
+if($callbackdata=="ru_face" and $status=="on" and (phonenumber($from_id)!=="true") and (joinchat($from_id)!=="true") and ($banid==false)){
+if($sumid>=20){
+$tg_ruq=json_decode(file_get_contents("{$smsEndpoint}?act=number&country=russia&product=facebook"),1);
+$tg_ru_phone=$tg_ruq['phone'];
+$tg_ru_id=$tg_ruq['id'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
+'text'=>"
+📞 Raqam olindi
+📱Tarmoq: Facebook
+🔢 Raqamingiz: `$tg_ru_phone`
+🆔 Buyurtma id `$tg_ru_id`
+
+⚠️ Diqqat 10-daqiqa ichida kodni olmasangiz raqamni bekor qiling 
+",
+'parse_mode'=>"MarkDown",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"✅ Kodni olish",'callback_data'=>"on=code=$tg_ru_id"]],
+[['text'=>"🚫 Bekor qilish",'callback_data'=>"off=cancel=$tg_ru_id=10"]],
+[['text'=>"📛 Ban",'callback_data'=>"ban=ban=$tg_ru_id=10"]],
+]
+]),
+]);
+$sumid = file_get_contents("getsim/$chat_id.pul");
+$sumid-=20;
+file_put_contents("getsim/$chat_id.pul",$sumid);
+}else{
+getsim("answerCallbackQuery",[
+"callback_query_id"=>$id,
+"text"=>"Hisobingizda 20 Rubl yoq",
+"show_alert"=>true,
+]);
+}
+}
+
