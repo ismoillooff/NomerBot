@@ -3502,3 +3502,63 @@ bot('editMessageText',[
 ]);
 }
 
+if($data == "taklif"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Taklif narxini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","taklifpul");
+}
+
+if($step == "taklifpul"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/taklif.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
+if($data == "valyuta"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Pul birligini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","valyuta");
+}
+
+if($step == "valyuta"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/valyuta.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
