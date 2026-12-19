@@ -1409,3 +1409,74 @@ unlink("step/tugma.txt");
 unlink("step/matn.txt");
 }
 
+if($text=="🗄 Boshqarish" and $cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Boshqaruv panelidasiz.</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/alijonov.txt");
+unlink("step/$cid.step");
+unlink("step/tugma.txt");
+unlink("step/matn.txt");
+}
+
+if($data == "yopish"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+}
+
+if($text == "🔎 Foydalanuvchini boshqarish"){
+if($cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Kerakli foydalanuvchining ID raqamini kiriting:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish
+]);
+file_put_contents("step/$cid.step",'iD');
+}}
+
+if($step == "iD"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if(file_exists("pul/$text.txt")){
+file_put_contents("step/pulbot.txt","$text");
+$pul = file_get_contents("pul/$text.txt");
+$odam = file_get_contents("odam/$text.txt");
+$ban = file_get_contents("ban/$text.txt");
+if($ban == null){
+$bans = "🔔 Banlash";
+}
+if($ban == "ban"){
+$bans = "🔕 Bandan olish";
+}
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Foydalanuvchi topildi!
+
+ID:</b> <a href='tg://user?id=$text'>$text</a>
+<b>Balans: $pul $valyuta
+Takliflar: $odam ta</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"$bans",'callback_data'=>"ban"]],
+[['text'=>"➕ Pul qo'shish",'callback_data'=>"plus"],['text'=>"➖ Pul ayirish",'callback_data'=>"minus"]]
+]])
+]);
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Foydalanuvchi topilmadi.</b>
+
+Qayta urinib ko'ring:",
+'parse_mode'=>'html',
+]);
+}}}
+
