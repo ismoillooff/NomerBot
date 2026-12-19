@@ -1954,3 +1954,62 @@ bot('SendMessage',[
 ]);
 }}
 
+if(mb_stripos($data,"del-")!==false){
+$ex = explode("-",$data);
+$tur = $ex[1];
+$k = str_replace("\n".$tur."","",$turi);
+file_put_contents("number/turi.txt",$k);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2 + 1,
+'text'=>"<b>Kuting...</b>",
+'parse_mode'=>'html',
+]);
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"$tur - <b>To'lov tizimi olib tashlandi.</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"hamyon"]],
+]])
+]);
+}
+
+if($data == "new"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('sendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Yangi to'lov tizimi nomini yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish
+]);
+file_put_contents("step/$cid2.step",'turi');
+}
+
+if($step == "turi"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("number/turi.txt","$turi\n$text");
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Yangi to'lov tizimi qo'shildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+
