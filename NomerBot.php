@@ -401,3 +401,68 @@ if(file_get_contents("matn/SuppSend.txt")){
 if(file_put_contents("matn/SuppSend.txt",'SuppSend'));
 }
 
+//panel
+if(file_get_contents("admin/taklif.txt")){
+}else{
+if(file_put_contents("admin/taklif.txt","250"));
+}
+if(file_get_contents("admin/valyuta.txt")){
+}else{
+if(file_put_contents("admin/valyuta.txt","so'm"));
+}
+if(file_get_contents("admin/narx.txt")){
+}else{
+if(file_put_contents("admin/narx.txt","3000"));
+}
+if(file_get_contents("admin/vazifa.txt")){
+}else{
+if(file_put_contents("admin/vazifa.txt","Kiritilmagan"));
+}
+if(file_get_contents("admin/user.txt")){
+}else{
+if(file_put_contents("admin/user.txt","Kiritilmagan"));
+}
+
+mkdir("step");
+mkdir("ban");
+mkdir("pul");
+mkdir("odam");
+mkdir("admin");
+mkdir("tugma");
+mkdir("matn");
+mkdir("number");
+mkdir("raqam");
+
+$panel = json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"⚙ Asosiy sozlamalar"]],
+[['text'=>"📢 Kanallar"],['text'=>"📊 Statistika"]],
+[['text'=>"🔎 Foydalanuvchini boshqarish"]],
+[['text'=>"🎮 O'yin Sozlamalari"]],
+[['text'=>"📨 Xabarnoma"],['text'=>"$orqa"]]
+]]);
+
+$menu = json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"⏬ No'mer olish"],['text'=>"🎁O'yinlar"]],
+[['text'=>"🗄 Kabinet"],['text'=>"🎯Pul ishlash"]],
+[['text'=>"$support"],['text'=>"📚Qo'llanma"]],
+]]);
+
+$menus = json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"⏬ No'mer olish"],['text'=>"🎁O'yinlar"]],
+[['text'=>"🗄 Kabinet"],['text'=>"🎯Pul ishlash"]],
+[['text'=>"$support"],['text'=>"📚Qo'llanma"]],
+[['text'=>"🗄 Boshqarish"]]
+]]);
+
+$back = json_encode([
+'resize_keyboard'=>true,
+'keyboard'=>[
+[['text'=>"$orqa"]],
+]]);
+
