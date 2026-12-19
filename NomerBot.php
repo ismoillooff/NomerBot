@@ -1887,3 +1887,70 @@ bot('SendMessage',[
 'chat_id'=>$adminId,
 'text'=>"⚠️ <b>Kanal manzili kiritishda xatolik!</b>
 
+Qayta urinib ko'ring:",
+'parse_mode'=>'html',
+]);
+}}}
+
+$delturi=file_get_contents("number/turi.txt");
+$delmore = explode("\n",$delturi);
+$delsoni = substr_count($delturi,"\n");
+$key=[];
+for ($delfor = 1; $delfor <= $delsoni; $delfor++) {
+$title=str_replace("\n","",$delmore[$delfor]);
+$key[]=["text"=>"$title - ni o'chirish","callback_data"=>"del-$title"];
+$keyboard2 = array_chunk($key, 1);
+$keyboard2[] = [['text'=>"➕ To'lov tizimi qo'shish",'callback_data'=>"new"]];
+$pay = json_encode([
+'inline_keyboard'=>$keyboard2,
+]);
+}
+
+if($text == "💳 To'lov tizimi" and $cid==$adminId){
+if($turi == null){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"➕ To'lov tizimi qo'shish",'callback_data'=>"new"]],
+]])
+]);
+}else{
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$pay
+]);
+}}
+
+if($data == "hamyon"){
+if($turi == null){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"➕ To'lov tizimi qo'shish",'callback_data'=>"new"]],
+]])
+]);
+}else{
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$pay
+]);
+}}
+
