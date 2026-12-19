@@ -3708,3 +3708,69 @@ bot('editMessageText',[
 'message_id'=>$mid2,
 'text'=>"<b>Quyidagilardan birini tanlang:</b>
 
+Hozirgi :
+Text :
+<code>$baraban</code>
+=====
+Narxi:
+<code>$bnarx $valyuta </code>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐 Baraban Texti",'callback_data'=>"btexts"],['text'=>"🔐 Baraban Narxi",'callback_data'=>"bnarxs"]],
+[['text'=>"🔐 Baraban Prizlari",'callback_data'=>"bprizs"]],
+]])
+]);
+}
+
+//sandiq
+if($data == "sandiqs"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>
+
+Hozirgi :
+Text :
+<code>$stext</code>
+====",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐 Sandiq Texti",'callback_data'=>"stexts"],['text'=>"🔐 Sandiq Narxi",'callback_data'=>"snarxs"]],
+]])
+]);
+}
+
+//priz 
+
+
+
+
+
+//
+//sandiq
+
+if($data == "snarxs"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<b>Quyidagilardan birini tanlang:</b>
+
+Hozirgi: 
+1. $sandiq1 
+=====
+2. $sandiq2
+=====
+3. $sandiq3
+=====
+4. $sandiq4",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🔐1",'callback_data'=>"s1s"],['text'=>"🔐2",'callback_data'=>"s2s"]],
+[['text'=>"🔐3",'callback_data'=>"s3s"],['text'=>"🔐4",'callback_data'=>"s4s"]],
+]])
+]);
+}
+
