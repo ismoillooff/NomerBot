@@ -133,3 +133,60 @@ $about = $update->callback_query->from->about;
 	//2chi sandiq priz
 	$s21 = file_get_contents("admin/s21.txt");
 	$s22 = file_get_contents("admin/s22.txt");
+	$s23 = file_get_contents("admin/s23.txt");
+	$s24 = file_get_contents("admin/s24.txt");
+	$s25 = file_get_contents("admin/s25.txt");
+	//3chi sandiq priz
+	$s31 = file_get_contents("admin/s31.txt");
+	$s32 = file_get_contents("admin/s32.txt");
+	$s33 = file_get_contents("admin/s33.txt");
+	$s34 = file_get_contents("admin/s34.txt");
+	$s35 = file_get_contents("admin/s35.txt");
+	//4chi sandiq priz
+	$s41 = file_get_contents("admin/s41.txt");
+	$s42 = file_get_contents("admin/s42.txt");
+	$s43 = file_get_contents("admin/s43.txt");
+	$s44 = file_get_contents("admin/s44.txt");
+	$s45 = file_get_contents("admin/s45.txt");
+	//
+//
+
+
+
+
+$kam = file_get_contents("raqam/$cid.txt");
+$step = file_get_contents("step/$cid.step");
+$pul = file_get_contents("pul/$cid.txt");
+$solv = file_get_contents("pul/$cid.dat");
+$odam = file_get_contents("odam/$cid.txt");
+$ban = file_get_contents("ban/$cid.txt");
+$baza = file_get_contents("azo.dat");
+$saved = file_get_contents("step/pulbot.txt");
+$tugma = file_get_contents("step/tugma.txt");
+$matn = file_get_contents("step/matn.txt");
+
+$turi = file_get_contents("number/turi.txt");
+$raqam = file_get_contents("number/$cid.txt");
+
+$valyuta = file_get_contents("admin/valyuta.txt");
+$taklif = file_get_contents("admin/taklif.txt");
+$narx = file_get_contents("admin/narx.txt");
+$kanal = file_get_contents("admin/kanal.txt");
+$vazifa = file_get_contents("admin/vazifa.txt");
+
+//tugma
+$earn = str_replace("earn","💵 Pul ishlash",file_get_contents("tugma/earn.txt"));
+$solve = str_replace("solve","🏦 Pulni yechish",file_get_contents("tugma/solve.txt"));
+$cabinet = str_replace("cabinet","💰 Hisobim",file_get_contents("tugma/cabinet.txt"));
+$tolov = str_replace("tolov","📢 To'lovlar kanali",file_get_contents("tugma/tolov.txt"));
+$support = str_replace("support","📨 Murojaat",file_get_contents("tugma/support.txt"));
+$manual = str_replace("manual","📚 Qo'llanma",file_get_contents("tugma/manual.txt"));
+$orqa = str_replace("back","◀️ Orqaga",file_get_contents("tugma/back.txt"));
+$getPhone = str_replace("getPhone","📱 Telefon raqamni yuborish",file_get_contents("tugma/getPhone.txt"));
+$check = str_replace("check","🔄 Tekshirish",file_get_contents("tugma/check.txt"));
+$contiune = str_replace("contiune","✅ Davom etish",file_get_contents("tugma/contiune.txt"));
+$share = str_replace("share","↗️ Ulashish",file_get_contents("tugma/share.txt"));
+$cancellation = str_replace("cancellation","🚫 Bekor qilish",file_get_contents("tugma/cancellation.txt"));
+$confirm = str_replace("confirm","✅ Tasdiqlash",file_get_contents("tugma/confirm.txt"));
+$transition = str_replace("transition","🤖 Botga o'tish",file_get_contents("tugma/transition.txt"));
+
