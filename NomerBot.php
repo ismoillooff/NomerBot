@@ -3973,3 +3973,63 @@ bot('SendMessage',[
 file_put_contents("step/$cid2.step","b1s");
 }
 
+if($step == "b1s"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/b1.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+//2
+if($data == "b2s"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>So'z yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","b2s");
+}
+
+if($step == "b2s"){
+if($tx=="🗄 Boshqarish"){
+unlink("step/$cid.step");
+}else{
+if($cid == $adminId){
+if(isset($text)){
+file_put_contents("admin/b2.txt",$text);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"<b>Muvaffaqiyatli o'zgartirildi!</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$panel,
+]);
+unlink("step/$cid.step");
+}}}}
+//3
+if($data == "b3s"){
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>So'z yuboring:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>$boshqarish,
+]);
+file_put_contents("step/$cid2.step","b3s");
+}
+
