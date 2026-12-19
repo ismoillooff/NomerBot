@@ -1,0 +1,21 @@
+name: Taklif
+description: Loyiha hujjati yoki kod sifatini yaxshilash bo‘yicha taklif
+title: "[Taklif]: "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Muammo yoki ehtiyoj
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Taklif qilingan yechim
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Muqobil yechim va cheklovlar

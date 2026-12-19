@@ -1,0 +1,35 @@
+name: Bug haqida xabar
+description: NomerBot manbasidagi texnik muammoni xabar qilish
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Maxfiy tokenlar, haqiqiy SMS ma’lumotlari va to‘lov rekvizitlarini joylamang.
+        Xavfsizlik zaifliklari uchun SECURITY.md faylini o‘qing.
+  - type: textarea
+    id: description
+    attributes:
+      label: Muammo
+      description: Nima noto‘g‘ri ishlayapti?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Takrorlash
+      description: Faqat sintetik va maxfiy bo‘lmagan ma’lumotlardan foydalaning.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Kutilgan natija
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PHP versiyasi va muhit
+      placeholder: PHP versiyasi, OS, commit
