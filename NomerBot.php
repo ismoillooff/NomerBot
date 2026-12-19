@@ -190,3 +190,80 @@ $cancellation = str_replace("cancellation","🚫 Bekor qilish",file_get_contents
 $confirm = str_replace("confirm","✅ Tasdiqlash",file_get_contents("tugma/confirm.txt"));
 $transition = str_replace("transition","🤖 Botga o'tish",file_get_contents("tugma/transition.txt"));
 
+//matn
+$manuals = str_replace(["manuals","%first%","%last%","%id%","%username%","%botname%","%user%","%balance%","%refcount%","%currency%","%solve%","%hour%","%date%"], ["<b>Qo'shilmadi!</b>",$name,$last,$cid,$username,$bot,$user,$pul,$odam,$valyuta,$solv,$soat,$sana],file_get_contents("matn/manuals.txt"));
+$reklama = str_replace(["advertising","%first%","%last%","%id%","%username%","%botname%","%user%","%balance%","%refcount%","%currency%","%solve%","%hour%","%date%"], ["🤖 <b>Rasmiy botimiz:</b> @$bot",$name,$last,$cid,$username,$bot,$user,$pul,$odam,$valyuta,$solv,$soat,$sana],file_get_contents("matn/advertising.txt"));
+$welcome = str_replace(["welcome","%first%","%last%","%id%","%hour%","%date%"],["🖥 <b>Asosiy menyudasiz.</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/welcome.txt"));
+$subChannels = str_replace(["subChannels","%first%","%last%","%id%","%hour%","%date%"],["⚠️ <b>Botdan foydalanish uchun, quyidagi kanallarga obuna bo'ling:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/subChannels.txt"));
+$tolovtext = str_replace(["tolovtext","%first%","%last%","%id%","%hour%","%date%"],["<b>⤵️ Quyidagi kanal orqali to'livlarni kuzatib boring:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/tolovtext.txt"));
+$newRef = str_replace(["newRef","%reffirst%","%reflast%","%refpay%","%refid%","%currency%"],["📳 <b>Sizda yangi</b> <a href='tg://user?id=%refid%'>taklif</a> <b>mavjud!</b>",$name,$last,$taklif,$cid,$valyuta],file_get_contents("matn/newRef.txt"));
+$checkRef = str_replace(["checkRef","%reffirst%","%reflast%","%refpay%","%refid%","%currency%"],["✅ <b>Hisobingizga %refpay% %currency% qo'shildi!</b>",$name,$last,$taklif,$cid,$valyuta],file_get_contents("matn/checkRef.txt"));
+$backHome = str_replace(["backHome","%first%","%last%","%id%","%hour%","%date%"],["🖥 <b>Asosiy menyuga qaytdingiz.</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/backHome.txt"));
+$textPhone = str_replace(["textPhone","%first%","%last%","%id%","%hour%","%date%"],["📲 <b>Botdan ro'yxatdan o'tish uchun quyidagi tugma orqali telefon raqamingizni yuboring:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/textPhone.txt"));
+$conPhone = str_replace(["conPhone","%first%","%last%","%id%","%hour%","%date%","%phone%"],["<b>✅ Telefon raqamingiz qabul qilindi:</b> %phone%\n\n<i>Botdan foydalanish boshlash uchun quyidagi tugmani bosing:</i>",$name,$last,$cid,$soat,$sana,$phone],file_get_contents("matn/conPhone.txt"));
+$noPhone = str_replace(["noPhone","%first%","%last%","%id%","%hour%","%date%"],["<b>Kechirasiz, Botdan faqat O'zbekiston fuqarolari foydalanishi mumkin.</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/noPhone.txt"));
+$earnRef = str_replace(["earnRef","%first%","%last%","%id%","%hour%","%date%","%reflink%","%refpay%","%refcount%","%balance%","%currency%"],["🔗 <b>Sizning taklif havolangiz:</b>\n\n%reflink%\n\n<i>Yuqoridagi taklif havolangizni do'stlaringizga tarqating va har bir to'liq ro'yxatdan o'tgan taklifingiz uchun %refpay% %currency% hisobingizga qo'shiladi.</i>",$name,$last,$cid,$soat,$sana,"https://t.me/$bot?start=$cid",$taklif,$odam,$pul,$valyuta],file_get_contents("matn/earnRef.txt"));
+$kabinet = str_replace(["cabinet","%first%","%last%","%id%","%hour%","%date%","%balance%","%solve%","%refcount%","%currency%"],["🔑 <b>Sizning ID raqamingiz:</b> <code>%id%</code>\n\n💵 <b>Asosiy balansingiz:</b> %balance% %currency%\n👤 <b>Takliflaringiz soni:</b> %refcount% ta",$name,$last,$cid,$soat,$sana,$pul,$solv,$odam,$valyuta],file_get_contents("matn/cabinet.txt"));
+$selectPayType = str_replace(["selectPayType","%first%","%last%","%id%","%hour%","%date%"],["👇 <b>Quyidagi to'lov tizimlaridan birini tanlang:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/selectPayType.txt"));
+$minimum = str_replace(["minimum","%first%","%last%","%id%","%hour%","%date%","%balance%","%minimum%","%currency%"],["⛔ Jarayonni davom ettira olmaysiz!\n\nMinimal yechib olish miqdori: %minimum% %currency%",$name,$last,$cid,$soat,$sana,$pul,$narx,$valyuta],file_get_contents("matn/minimum.txt"));
+$noChannel = str_replace(["noChannel","%first%","%last%","%id%","%hour%","%date%"],["To'lovlar kanali ulanmagan!",$name,$last,$cid,$soat,$sana],file_get_contents("matn/noChannel.txt"));
+$sendCard = str_replace(["sendCard","%first%","%last%","%id%","%hour%","%date%"],["<b>Hamyoningiz raqamini yuboring:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/sendCard.txt"));
+$accpeted = str_replace(["accpeted","%first%","%last%","%id%","%hour%","%date%","%phone%","%wallet%","%amount%"],["✅ <b>Qabul qilindi!</b>\n\n• <b>To'lov turi:</b> %wallet%\n• <b>Pul miqdori:</b> %amount%\n• <b>Hamyon raqamingiz:</b> %phone%\n\n<b>Ma'lumotlar to'g'ri ekanligiga ishonch hosil qilgan bo'lsangiz, ✅ Tasdiqlash tugmasini bosing!</b>",$name,$last,$cid,$soat,$sana,$num,$wallet,$text],file_get_contents("matn/accpeted.txt"));
+$solveMoney = str_replace(["solveMoney","%first%","%last%","%id%","%hour%","%date%"],["<b>Qancha miqdorda pul yechib olmoqchisiz:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/solveMoney.txt"));
+$solveMinimum = str_replace(["solveMinimum","%first%","%last%","%id%","%hour%","%date%","%balance%","%minimum%","%currency%"],["<b>Minimal yechib olish miqdori:</b> %minimum% %currency%\n\nQayta urunib ko'ring:",$name,$last,$cid,$soat,$sana,$pul,$narx,$valyuta],file_get_contents("matn/solveMinimum.txt"));
+$lowBalance = str_replace(["lowBalance","%first%","%last%","%id%","%hour%","%date%"],["<b>Hisobingizda yetarli mablag' mavjud emas!</b>\n\nQayta urunib ko'ring:",$name,$last,$cid,$soat,$sana],file_get_contents("matn/lowBalance.txt"));
+$accped = str_replace(["accped","%first%","%last%","%id%","%hour%","%date%"],["✅ <b>Qabul qilindi.</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/accped.txt"));
+$canceled = str_replace(["canceled","%first%","%last%","%id%","%hour%","%date%"],["⛔ <b>Bekor qilindi.</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/canceled.txt"));
+$hasBeenPaid = str_replace(["hasBeenPaid","%first%","%id%","%hour%","%date%"],["<b>Hurmatli %first%!\n\nPullaringizni yechib olish haqidagi arizangiz qabul qilindi.</b>",$name,$cid,$soat,$sana],file_get_contents("matn/hasBeenPaid.txt"));
+$wasNotPaid = str_replace(["wasNotPaid","%first%","%id%","%hour%","%date%"],["<b>Hurmatli %first%!\n\nPullaringizni yechib olish haqidagi arizangiz qabul qilinmadi.</b>",$name,$cid,$soat,$sana],file_get_contents("matn/wasNotPaid.txt"));
+$block = str_replace(["block","%first%","%id%","%hour%","%date%"],["<b>Hurmatli %first%!\n\nPullaringizni yechib olish haqidagi arizangiz qabul qilinmadi va botdan blocklandingiz.</b>",$name,$cid,$soat,$sana],file_get_contents("matn/block.txt"));
+$BeenPaid = str_replace(["BeenPaid","%first%","%id%","%hour%","%date%","%phone%","%amount%","%advertising%"],["✅ <a href='tg://user?id=%id%'>%first%</a> <b>foydalanuvchi puli to'lab berildi.</b>\n\n• <b>Pul miqdori:</b> %amount%\n• <b>Hamyon raqami:</b> %phone%\n\n%advertising%",$ism,$id,$soat,$sana,$number,$miqdor,$reklama],file_get_contents("matn/BeenPaid.txt"));
+$sendSuppMsg = str_replace(["sendSuppMsg","%first%","%last%","%id%","%hour%","%date%"],[" 📝 <b>Murojaat matnini yuboring:</b>",$name,$last,$cid,$soat,$sana],file_get_contents("matn/sendSuppMsg.txt"));
+$SuppSend = str_replace(["SuppSend","%first%","%last%","%id%","%hour%","%date%"],["✅ <b>Murojaatingiz yuborildi.</b>\n\nTez orada javob qaytaramiz!",$name,$last,$cid,$soat,$sana],file_get_contents("matn/SuppSend.txt"));
+
+//tugma
+if(file_get_contents("raqam/$cid.txt")){
+}else{
+if(file_put_contents("raqam/$cid.txt",'1'));
+}
+if(file_get_contents("tugma/earn.txt")){
+}else{
+if(file_put_contents("tugma/earn.txt",'earn'));
+}
+if(file_get_contents("tugma/solve.txt")){
+}else{
+if(file_put_contents("tugma/solve.txt",'solve'));
+}
+if(file_get_contents("tugma/cabinet.txt")){
+}else{
+if(file_put_contents("tugma/cabinet.txt",'cabinet'));
+}
+if(file_get_contents("tugma/tolov.txt")){
+}else{
+if(file_put_contents("tugma/tolov.txt",'tolov'));
+}
+if(file_get_contents("tugma/support.txt")){
+}else{
+if(file_put_contents("tugma/support.txt",'support'));
+}
+if(file_get_contents("tugma/manual.txt")){
+}else{
+if(file_put_contents("tugma/manual.txt",'manual'));
+}
+if(file_get_contents("tugma/back.txt")){
+}else{
+if(file_put_contents("tugma/back.txt",'back'));
+}
+if(file_get_contents("tugma/getPhone.txt")){
+}else{
+if(file_put_contents("tugma/getPhone.txt",'getPhone'));
+}
+if(file_get_contents("tugma/check.txt")){
+}else{
+if(file_put_contents("tugma/check.txt",'check'));
+}
+if(file_get_contents("tugma/contiune.txt")){
+}else{
+if(file_put_contents("tugma/contiune.txt",'contiune'));
+}
+if(file_get_contents("tugma/share.txt")){
