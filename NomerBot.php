@@ -599,3 +599,70 @@ bot('sendMessage',[
 ]);
 }}
 
+if($text=="/start"){
+if($cid != $adminId){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+}}
+
+if(mb_stripos($text,"/start")!==false){
+$refid = explode(" ",$text);
+$refid = $refid[1];
+if(strlen($refid)>0 and $refid>0){
+if($refid == $cid){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+}else{
+if(mb_stripos($baza,"$cid")!==false){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menus,
+]);
+}else{
+bot('SendMessage',[
+'chat_id'=>$refid,
+'text'=>"$newRef",
+'parse_mode'=>'html',
+]);
+file_put_contents("step/$cid.id","$refid");
+file_put_contents("step/$cid.cid","$refid");
+$joinkey = joinchat($cid);
+if($joinkey != null){
+$pulim = file_get_contents("pul/$refid.txt");
+$a = $pulim + $taklif;
+file_put_contents("pul/$refid.txt","$a");
+$odam = file_get_contents("odam/$refid.txt");
+$b = $odam + 1;
+file_put_contents("odam/$refid.txt","$b");
+bot('SendMessage',[
+'chat_id'=>$refid,
+'text'=>"$checkRef",
+'parse_mode'=>'html',
+]);
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"$welcome",
+'parse_mode'=>'html',
+'reply_markup'=>$menu,
+]);
+unlink("step/$cid.id");
+unlink("step/$cid.cid");
+}}}}}
+
