@@ -2153,3 +2153,70 @@ $fors=bot("forwardMessage",[
 'from_chat_id'=>$cid,
 'chat_id'=>$lichkalar,
 'message_id'=>$mid,
+]);
+unlink("step/$cid.step");
+}}}}
+if($fors){
+$lich=substr_count($user_id,"\n");
+bot("sendmessage",[
+'chat_id'=>$cid,
+'text'=>"<b>$lich ta foydalanuvchiga muvaffaqiyatli yuborildi</b>",
+'parse_mode'=>'html',
+]);
+unlink("step/$cid.step");
+}
+
+if($text == "📊 Statistika" and $cid==$adminId){
+$baza = file_get_contents("azo.dat");
+$obsh = substr_count($baza,"\n");
+$load = sys_getloadavg();
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>💡 O'rtacha yuklanish:</b> <code>$load[0]</code>
+
+👥 <b>Foydalanuvchilar: $obsh ta</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"Yopish",'callback_data'=>"yopish"]]
+]])
+]);
+}
+
+if($text == "⚙ Asosiy sozlamalar"){
+if($cid == $adminId){
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Quyidagilardan birini tanlamg:</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"📑 Hozirgi holat",'callback_data'=>"holat"]],
+[['text'=>"🔗 Taklif narxi",'callback_data'=>"taklif"],['text'=>"💶 Valyuta",'callback_data'=>"valyuta"]],
+[['text'=>"💵 Minimal pul yechish narxi",'callback_data'=>"narx"]],
+[['text'=>"📎 Admin useri",'callback_data'=>"admin"],['text'=>"Yopish",'callback_data'=>"yopish"]]
+]])
+]);
+}}
+
+///
+
+if($callbackdata=="rus"){
+if((joinchat($from_id)=="true") and (phonenumber($from_id)=="true") and ($banid==false)){
+$j=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=qiwiwallet"),1);
+$j2=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=telegram"),1);
+$j3=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=pubg"),1);
+$j4=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=google"),1);
+$j5=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=instagram"),1);
+$j6=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=tiktok"),1);
+$j7=json_decode(file_get_contents("{$smsEndpoint}?act=prices&product=facebook"),1);
+$qi_c=$j['qiwiwallet']['russia']['beeline']['count'];
+$tg_c=$j2['telegram']['russia']['mts']['count'];
+$pb_c=$j3['pubg']['russia']['beeline']['count'];
+$go_c=$j4['google']['russia']['beeline']['count'];
+$in_c=$j5['instagram']['russia']['beeline']['count'];
+$tt_c=$j6['tiktok']['russia']['beeline']['count'];
+$ff_c=$j7['facebook']['russia']['beeline']['count'];
+getsim('editMessageText',[
+'chat_id'=>$chat_id,
+'message_id'=>$message_id,
