@@ -1210,3 +1210,74 @@ bot('editMessageText',[
 'text'=>"<b>💸 Siz $rand[$ra]</b>",
 'parse_mode'=>"html",
 'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+	[['text'=>"🎁Sovg'ani Olish",'url'=>"tg://user?id=$adminId"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"game"]],
+]
+])
+]);
+$gett = file_get_contents("pul/$cid2.txt");
+$gett -= $sandiq4;
+file_put_contents("pul/$cid2.txt", $gett);
+}else{
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+    'text'=>"<b>😔 Afsuski, hisobingizda mablag‘ yetarli emas.</b>",
+    'parse_mode'=>"html",
+    'disable_web_page_preview'=>true,
+    'reply_markup'=>json_encode([
+    'inline_keyboard'=>[
+[['text'=>"➕ Hisobni to'ldirish",'callback_data'=>"oplata"]],
+[['text'=>"◀️ Orqaga",'callback_data'=>"20000som"]],
+    ]
+    ])
+]);
+}
+}
+
+//
+
+if($text=="📚Qo'llanma"){
+if(joinchat($cid)==true){
+bot('SendMessage',[
+'chat_id'=>$cid,
+'text'=>"📞 NomerBot Qoʻllab-Quvvatlash  Markazi.
+
+❓ Sizga qanday yordam kerak",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[["text"=>"?? Eng koʻp beriladigan savollar ","callback_data"=>"yuriq"]],
+[["text"=>"🚫 Bekor qilish","callback_data"=>"back"]],
+]])
+]);
+}}
+if($data=="kiritish"){
+	bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>📳To'lov turidan birini tanlang.</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"🟣HUMO KARTA",'callback_data'=>"karta"]],
+]])
+]);
+}
+
+
+
+
+if($data=="karta"){
+	bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>🟣HUMO To'lov turini tanladingiz.
+
