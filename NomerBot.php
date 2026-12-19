@@ -1480,3 +1480,78 @@ Qayta urinib ko'ring:",
 ]);
 }}}
 
+if($data == "foydalanuvchi"){
+$pul = file_get_contents("pul/$saved.txt");
+$odam = file_get_contents("odam/$saved.txt");
+$ban = file_get_contents("ban/$saved.txt");
+if($ban == null){
+$bans = "🔔 Banlash";
+}
+if($ban == "ban"){
+$bans = "🔕 Bandan olish";
+}
+bot('deleteMessage',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+]);
+bot('SendMessage',[
+'chat_id'=>$cid2,
+'text'=>"<b>Foydalanuvchi topildi!
+
+ID:</b> <a href='tg://user?id=$saved'>$saved</a>
+<b>Balans: $pul $valyuta
+Takliflar: $odam ta</b>",
+'parse_mode'=>'html',
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"$bans",'callback_data'=>"ban"]],
+[['text'=>"➕ Pul qo'shish",'callback_data'=>"plus"],['text'=>"➖ Pul ayirish",'callback_data'=>"minus"]]
+]])
+]);
+}
+
+if($data == "plus"){
+bot('editMessageText',[
+'chat_id'=>$cid2,
+'message_id'=>$mid2,
+'text'=>"<a href='tg://user?id=$saved'>$saved</a> <b>ning hisobiga qancha pul qo'shmoqchisiz?</b>",
+'parse_mode'=>"html",
+'reply_markup'=>json_encode([
+'inline_keyboard'=>[
+[['text'=>"◀️ Orqaga",'callback_data'=>"foydalanuvchi"]]
+]])
+]);
+file_put_contents("step/$cid2.step",'plus');
+}
+
+if($step == "plus"){
+if($data=="Foydalanuvchi"){
+unlink("step/$ccid.step");
+}else{
+if($cid == $adminId){
+if(is_numeric($text)=="true"){
+bot('sendMessage',[
+'chat_id'=>$saved,
+'text'=>"<b>Adminlar tomonidan hisobingiz $text $valyuta to'ldirildi</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$menu,
+]);
+bot('sendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Foydalanuvchi hisobiga $text $valyuta qo'shildi!</b>",
+'parse_mode'=>"html",
+'reply_markup'=>$panel,
+]);
+$pul = file_get_contents("pul/$saved.txt");
+$miqdor = $pul + $text;
+file_put_contents("pul/$saved.txt",$miqdor);
+unlink("step/pulbot.txt");
+unlink("step/$cid.step");
+}else{
+bot('SendMessage',[
+'chat_id'=>$adminId,
+'text'=>"<b>Faqat raqamlardan foydalaning!</b>",
+'parse_mode'=>'html',
+]);
+}}}}
+
